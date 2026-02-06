@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roby Hyde - Resume</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            background: var(--surface-base);
+            color: var(--text-primary);
+            margin: 0;
+            padding: var(--space-8) var(--space-4);
+        }
+        
+        .resume-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--surface-primary);
+            box-shadow: var(--shadow-lifted-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+        
+        .resume-header {
+            background: #000000;
+            color: #ffffff;
+            padding: var(--space-8) var(--space-6);
+            text-align: center;
+        }
+        
+        .resume-header h1 {
+            margin: 0 0 var(--space-2) 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-4);
+            flex-wrap: wrap;
+            margin-top: var(--space-3);
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+        
+        .contact-info a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: opacity var(--transition-fast);
+        }
+        
+        .contact-info a:hover {
+            opacity: 0.8;
+        }
+        
+        .contact-divider {
+            opacity: 0.4;
+        }
+        
+        .resume-content {
+            padding: var(--space-6);
+        }
+        
+        .section {
+            margin-bottom: var(--space-8);
+        }
+        
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ff6b35;
+            margin: 0 0 var(--space-4) 0;
+            padding-bottom: var(--space-2);
+            border-bottom: 2px solid var(--border-subtle);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .summary-text {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+        
+        .job {
+            margin-bottom: var(--space-6);
+        }
+        
+        .job-header {
+            margin-bottom: var(--space-3);
+        }
+        
+        .company-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0 0 var(--space-2) 0;
+        }
+        
+        .job-title {
+            font-weight: 600;
+            color: #ff6b35;
+            margin: var(--space-1) 0;
+        }
+        
+        .job-duration {
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            font-style: italic;
+            margin: 0 0 var(--space-2) 0;
+        }
+        
+        .job-description {
+            color: var(--text-secondary);
+            margin: var(--space-3) 0;
+            line-height: 1.6;
+        }
+        
+        .accomplishments {
+            list-style: none;
+            padding: 0;
+            margin: var(--space-3) 0;
+        }
+        
+        .accomplishments li {
+            position: relative;
+            padding-left: var(--space-5);
+            margin-bottom: var(--space-2);
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .accomplishments li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+        
+        .tech-stack {
+            margin-top: var(--space-3);
+            padding: var(--space-3);
+            background: var(--surface-secondary);
+            border-radius: var(--radius-md);
+            border-left: 3px solid #ff6b35;
+        }
+        
+        .tech-label {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-1);
+        }
+        
+        .tech-list {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .education-item,
+        .volunteer-item {
+            margin-bottom: var(--space-4);
+        }
+        
+        .degree,
+        .volunteer-role {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+        
+        .institution,
+        .volunteer-org {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin: var(--space-1) 0;
+        }
+        
+        .volunteer-duration {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+            font-style: italic;
+        }
+        
+        .volunteer-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: var(--space-2);
+            line-height: 1.6;
+        }
+        
+        .skills-grid {
+            display: grid;
+            gap: var(--space-4);
+        }
+        
+        .skill-category {
+            padding: var(--space-3);
+            background: var(--surface-secondary);
+            border-radius: var(--radius-md);
+            border-left: 3px solid #ff6b35;
+        }
+        
+        .skill-category-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0 0 var(--space-2) 0;
+        }
+        
+        .skill-list {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        @media (max-width: 768px) {
+            .resume-header h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: var(--space-2);
+            }
+            
+            .contact-divider {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        <!-- Header -->
+        <div class="resume-header">
+            <h1 style="color: #ffffff;">ROBY HYDE</h1>
+            <div class="contact-info">
+                <a href="https://www.google.com/maps/place/Pacific+Grove,+CA" target="_blank">Pacific Grove, California</a>
+                <span class="contact-divider">|</span>
+                <a href="mailto:hyde@mac.com">hyde@mac.com</a>
+                <span class="contact-divider">|</span>
+                <a href="https://www.linkedin.com/in/robyhyde/" target="_blank">linkedin.com/in/robyhyde</a>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="resume-content">
+            <!-- Professional Summary -->
+            <div class="section">
+                <h2 class="section-title">Professional Summary</h2>
+                <p class="summary-text">
+                    Technical professional with 35+ years of diverse industry experience, specializing in implementing and enabling disruptive technologies. Proven track record in troubleshooting, creative problem-solving, and exceptional communication skills. Excel in remote work environments and customer-facing roles, consistently delivering excellent results. Strength in API integrations, data transformation, customer implementation, technical pre-sales, and solution architecture. Passionate about translating complex technical concepts with a patient teaching approach, enabling customer success and making technical subjects accessible and understandable for all audiences.
+                </p>
+            </div>
+
+            <!-- Professional Experience -->
+            <div class="section">
+                <h2 class="section-title">Professional Experience</h2>
+
+                <!-- Obvious.ai -->
+                <div class="job">
+                    <div class="job-header">
+                        <h3 class="company-name">Obvious.ai (formerly Flatfile) | Remote</h3>
+                        <div class="job-title">Enterprise Solutions Architect</div>
+                        <div class="job-duration">January 2025 - January 2026</div>
+                        <div class="job-title">Enterprise Solutions Engineer</div>
+                        <div class="job-duration">May 2024 - January 2025</div>
+                        <div class="job-title">Sr. Customer Engineer</div>
+                        <div class="job-duration">January 2021 - May 2024</div>
+                        <div class="job-title">Sr. Sales Engineer</div>
+                        <div class="job-duration">July 2020 - January 2021</div>
+                    </div>
+                    <p class="job-description">
+                        Leading customer data onboarding implementations with complex workflows and data structures. Providing technical expertise and innovative solutions to both pre and post sales.
+                    </p>
+                    <ul class="accomplishments">
+                        <li>Instrumental in company's strategic pivot to AI-first platform in 2025, helping integrate AI capabilities into data onboarding workflows and customer implementations</li>
+                        <li>Led 3-year enterprise project developing AI-enhanced contractor management solution, solving complex job assignment and supplier-to-manager mapping challenges. This solution became the foundation for the company's new AI-first platform.</li>
+                        <li>Implemented AI-powered data transformation and validation tools for diverse customer base ranging from enterprise to mid-market companies across multiple industries</li>
+                        <li>Designed and deployed customer solutions leveraging AI for data preparation, quality improvement, and intelligent workflow automation</li>
+                    </ul>
+                    <div class="tech-stack">
+                        <div class="tech-label">Technical Environment:</div>
+                        <div class="tech-list">TypeScript • REST APIs • GraphQL • GitHub • Cursor (AI-powered IDE) • AI/ML Integration • LLM APIs</div>
+                    </div>
+                </div>
+
+                <!-- HireVue -->
+                <div class="job">
+                    <div class="job-header">
+                        <h3 class="company-name">HireVue | Remote</h3>
+                        <div class="job-title">System Engineer</div>
+                        <div class="job-duration">February 2013 - April 2020</div>
+                    </div>
+                    <p class="job-description">
+                        Helped customers integrate HireVue into their recruiting workflows through API implementations and SAML configuration support.
+                    </p>
+                    <ul class="accomplishments">
+                        <li>Deployed to India for 6 weeks to support enterprise client's critical technology transition from Flash to WebRTC while maintaining hiring operations of 1,000 candidates per day</li>
+                    </ul>
+                    <div class="tech-stack">
+                        <div class="tech-label">Technical Environment:</div>
+                        <div class="tech-list">REST APIs • SAML • Postman • WebRTC</div>
+                    </div>
+                </div>
+
+                <!-- Apple -->
+                <div class="job">
+                    <div class="job-header">
+                        <h3 class="company-name">Apple | Cupertino, CA</h3>
+                        <div class="job-title">Sr. Manager, HR Technology</div>
+                        <div class="job-duration">February 2005 - November 2012</div>
+                    </div>
+                    <p class="job-description">
+                        Managed team that built and maintained Apple's careers pages (internal and external), Employee HR portal, and various HR technology tools.
+                    </p>
+                    <div class="job-header" style="margin-top: var(--space-4);">
+                        <div class="job-title">Sr. Manager, Training & Education</div>
+                        <div class="job-duration">January 1989 - June 2004</div>
+                    </div>
+                    <p class="job-description">
+                        Managed an experienced team that produced high-quality training courseware for Apple's customers. Supported nine classrooms across the US and managed the equipment and resources needed to effectively deliver training in these locations.
+                    </p>
+                    <ul class="accomplishments">
+                        <li>Created "Learn & Earn" program: pioneering online training platform for Apple's sales channel with incentive-based learning and rewards system</li>
+                        <li>Launched training.apple.com in 1996 during early Internet era, establishing Apple's online training presence</li>
+                        <li>Managed team producing training courseware for Apple customers and supported nine classroom locations across the US</li>
+                    </ul>
+                </div>
+
+                <!-- SailTime -->
+                <div class="job">
+                    <div class="job-header">
+                        <h3 class="company-name">SailTime San Francisco Bay | Emeryville, CA</h3>
+                        <div class="job-title">Founder & General Manager</div>
+                        <div class="job-duration">2003 - 2008</div>
+                    </div>
+                    <p class="job-description">
+                        Built and operated fractional boat ownership business from scratch in competitive San Francisco Bay market.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="section">
+                <h2 class="section-title">Education</h2>
+                <div class="education-item">
+                    <h3 class="degree">Bachelor of Science, Computer Information Systems</h3>
+                    <p class="institution">Clemson University</p>
+                </div>
+            </div>
+
+            <!-- Community Leadership -->
+            <div class="section">
+                <h2 class="section-title">Community Leadership & Volunteer Work</h2>
+                
+                <div class="volunteer-item">
+                    <h3 class="volunteer-role">President</h3>
+                    <p class="volunteer-org">PG STEAM, Inc. | Pacific Grove, CA</p>
+                    <p class="volunteer-duration">October 2017 - Present</p>
+                    <p class="volunteer-description">
+                        Educational foundation supporting programs within the Pacific Grove Unified School District.
+                    </p>
+                </div>
+
+                <div class="volunteer-item">
+                    <h3 class="volunteer-role">Coach, FRC Robotics Team (BreakerBots, Team #5104)</h3>
+                    <p class="volunteer-org">Pacific Grove High School</p>
+                    <p class="volunteer-duration">October 2013 - Present</p>
+                    <p class="volunteer-description">
+                        Mentored FRC Robotics Team (BreakerBots, Team #5104) to two World Championship appearances, achieving a 4th place division finish in 2017. Mentored students in engineering and problem-solving, inspiring hundreds to pursue STEM degrees.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Technical Skills -->
+            <div class="section">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3 class="skill-category-title">Core Competencies</h3>
+                        <p class="skill-list">Data Integration & Migration • Customer Success Engineering • Technical Pre-Sales • Solution Architecture • API Integration • Business Analysis • Stakeholder Management • Remote Collaboration</p>
+                    </div>
+                    <div class="skill-category">
+                        <h3 class="skill-category-title">Technical Environment</h3>
+                        <p class="skill-list">REST APIs • TypeScript • Git • Data Transformation • Cloud Platforms • Agile Methodologies • JSON/XML • OAuth • SAML • SQL</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="theme.js"></script>
+</body>
+</html>
